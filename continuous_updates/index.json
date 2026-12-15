@@ -1,0 +1,26 @@
+[
+  {
+    "nodes": 12,
+    "manifest": "node_12/sequence.json"
+  },
+  {
+    "nodes": 41,
+    "manifest": "node_41/sequence.json"
+  },
+  {
+    "nodes": 172,
+    "manifest": "node_172/sequence.json"
+  },
+  {
+    "nodes": 295,
+    "manifest": "node_295/sequence.json"
+  },
+  {
+    "nodes": 411,
+    "manifest": "node_411/sequence.json"
+  },
+  {
+    "nodes": 960,
+    "manifest": "node_960/sequence.json"
+  }
+]

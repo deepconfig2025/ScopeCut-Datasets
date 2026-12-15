@@ -1,0 +1,334 @@
+{
+  "source": "4755.r0.cch",
+  "provenance": {
+    "source_file": "4755.r0.cch",
+    "source_sha256": "e6b3f711d390bf39dd12812b4d88e28fd076924ff37220703826c995e311f87c",
+    "source_inventory": {
+      "nodes": 12,
+      "links": 12,
+      "components": 2
+    },
+    "selection_mode": "full_source",
+    "configuration": "synthetic",
+    "real_isp_protocol_configuration": false,
+    "physical_links_added": 0,
+    "source_url": "https://research.cs.washington.edu/networking/rocketfuel/maps/rocketfuel_maps_cch.tar.gz"
+  },
+  "level": 10,
+  "nodes": [
+    {
+      "uid": 456,
+      "location": "Mumbai,+IN",
+      "router": "R0000",
+      "as": 65000,
+      "ospf_area": "0"
+    },
+    {
+      "uid": 471,
+      "location": "Mumbai-VSB,+IN",
+      "router": "R0001",
+      "as": 65000,
+      "ospf_area": "0"
+    },
+    {
+      "uid": 463,
+      "location": "Bangalore,+IN",
+      "router": "R0002",
+      "as": 65001,
+      "ospf_area": "0"
+    },
+    {
+      "uid": 472,
+      "location": "Mumbai-VSB,+IN",
+      "router": "R0003",
+      "as": 65000,
+      "ospf_area": "0"
+    },
+    {
+      "uid": 473,
+      "location": "Bangalore,+IN",
+      "router": "R0004",
+      "as": 65001,
+      "ospf_area": "0"
+    },
+    {
+      "uid": 112,
+      "location": "Mumbai-VSB,+IN",
+      "router": "R0005",
+      "as": 65000,
+      "ospf_area": "0"
+    },
+    {
+      "uid": 469,
+      "location": "Mumbai,+IN",
+      "router": "R0006",
+      "as": 65000,
+      "ospf_area": "0"
+    },
+    {
+      "uid": 470,
+      "location": "Mumbai-VSB,+IN",
+      "router": "R0007",
+      "as": 65000,
+      "ospf_area": "0"
+    },
+    {
+      "uid": 462,
+      "location": "Bangalore,+IN",
+      "router": "R0008",
+      "as": 65001,
+      "ospf_area": "11"
+    },
+    {
+      "uid": 467,
+      "location": "Mumbai-LVSB,+IN",
+      "router": "R0009",
+      "as": 65000,
+      "ospf_area": "0"
+    },
+    {
+      "uid": 468,
+      "location": "Mumbai-LVSB,+IN",
+      "router": "R0010",
+      "as": 65000,
+      "ospf_area": "0"
+    },
+    {
+      "uid": 464,
+      "location": "Madras,+IN",
+      "router": "R0011",
+      "as": 65000,
+      "ospf_area": "0"
+    }
+  ],
+  "links": [
+    {
+      "src": "R0000",
+      "dst": "R0001",
+      "link_id": "R0000<->R0001",
+      "ospf": true,
+      "ebgp": false,
+      "area": "0",
+      "subnet": "172.16.0.0/24",
+      "interfaces": [
+        "GE0/0/0",
+        "GE0/0/0"
+      ],
+      "addresses": [
+        "172.16.0.1",
+        "172.16.0.2"
+      ]
+    },
+    {
+      "src": "R0000",
+      "dst": "R0002",
+      "link_id": "R0000<->R0002",
+      "ospf": false,
+      "ebgp": true,
+      "area": "external",
+      "subnet": "172.16.1.0/24",
+      "interfaces": [
+        "GE0/0/1",
+        "GE0/0/0"
+      ],
+      "addresses": [
+        "172.16.1.1",
+        "172.16.1.2"
+      ]
+    },
+    {
+      "src": "R0000",
+      "dst": "R0003",
+      "link_id": "R0000<->R0003",
+      "ospf": true,
+      "ebgp": false,
+      "area": "0",
+      "subnet": "172.16.2.0/24",
+      "interfaces": [
+        "GE0/0/2",
+        "GE0/0/0"
+      ],
+      "addresses": [
+        "172.16.2.1",
+        "172.16.2.2"
+      ]
+    },
+    {
+      "src": "R0000",
+      "dst": "R0004",
+      "link_id": "R0000<->R0004",
+      "ospf": false,
+      "ebgp": true,
+      "area": "external",
+      "subnet": "172.16.3.0/24",
+      "interfaces": [
+        "GE0/0/3",
+        "GE0/0/0"
+      ],
+      "addresses": [
+        "172.16.3.1",
+        "172.16.3.2"
+      ]
+    },
+    {
+      "src": "R0001",
+      "dst": "R0005",
+      "link_id": "R0001<->R0005",
+      "ospf": true,
+      "ebgp": false,
+      "area": "0",
+      "subnet": "172.16.4.0/24",
+      "interfaces": [
+        "GE0/0/1",
+        "GE0/0/0"
+      ],
+      "addresses": [
+        "172.16.4.1",
+        "172.16.4.2"
+      ]
+    },
+    {
+      "src": "R0001",
+      "dst": "R0006",
+      "link_id": "R0001<->R0006",
+      "ospf": true,
+      "ebgp": false,
+      "area": "0",
+      "subnet": "172.16.5.0/24",
+      "interfaces": [
+        "GE0/0/2",
+        "GE0/0/0"
+      ],
+      "addresses": [
+        "172.16.5.1",
+        "172.16.5.2"
+      ]
+    },
+    {
+      "src": "R0001",
+      "dst": "R0007",
+      "link_id": "R0001<->R0007",
+      "ospf": true,
+      "ebgp": false,
+      "area": "0",
+      "subnet": "172.16.6.0/24",
+      "interfaces": [
+        "GE0/0/3",
+        "GE0/0/0"
+      ],
+      "addresses": [
+        "172.16.6.1",
+        "172.16.6.2"
+      ]
+    },
+    {
+      "src": "R0002",
+      "dst": "R0004",
+      "link_id": "R0002<->R0004",
+      "ospf": true,
+      "ebgp": false,
+      "area": "0",
+      "subnet": "172.16.7.0/24",
+      "interfaces": [
+        "GE0/0/1",
+        "GE0/0/1"
+      ],
+      "addresses": [
+        "172.16.7.1",
+        "172.16.7.2"
+      ]
+    },
+    {
+      "src": "R0002",
+      "dst": "R0008",
+      "link_id": "R0002<->R0008",
+      "ospf": true,
+      "ebgp": false,
+      "area": "11",
+      "subnet": "172.16.8.0/24",
+      "interfaces": [
+        "GE0/0/2",
+        "GE0/0/0"
+      ],
+      "addresses": [
+        "172.16.8.1",
+        "172.16.8.2"
+      ]
+    },
+    {
+      "src": "R0003",
+      "dst": "R0005",
+      "link_id": "R0003<->R0005",
+      "ospf": true,
+      "ebgp": false,
+      "area": "0",
+      "subnet": "172.16.9.0/24",
+      "interfaces": [
+        "GE0/0/1",
+        "GE0/0/1"
+      ],
+      "addresses": [
+        "172.16.9.1",
+        "172.16.9.2"
+      ]
+    },
+    {
+      "src": "R0003",
+      "dst": "R0009",
+      "link_id": "R0003<->R0009",
+      "ospf": true,
+      "ebgp": false,
+      "area": "0",
+      "subnet": "172.16.10.0/24",
+      "interfaces": [
+        "GE0/0/2",
+        "GE0/0/0"
+      ],
+      "addresses": [
+        "172.16.10.1",
+        "172.16.10.2"
+      ]
+    },
+    {
+      "src": "R0005",
+      "dst": "R0010",
+      "link_id": "R0005<->R0010",
+      "ospf": true,
+      "ebgp": false,
+      "area": "0",
+      "subnet": "172.16.11.0/24",
+      "interfaces": [
+        "GE0/0/2",
+        "GE0/0/0"
+      ],
+      "addresses": [
+        "172.16.11.1",
+        "172.16.11.2"
+      ]
+    }
+  ],
+  "ospf_areas": [
+    {
+      "as": 65000,
+      "area": "0"
+    },
+    {
+      "as": 65001,
+      "area": "0"
+    },
+    {
+      "as": 65001,
+      "area": "11"
+    }
+  ],
+  "isolated_routers": [
+    "R0011"
+  ],
+  "speaker_counts_by_as": [
+    3,
+    2
+  ],
+  "ibgp_directed": 8,
+  "ebgp_pairs": 2,
+  "bgp_directed": 12
+}

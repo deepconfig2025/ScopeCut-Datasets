@@ -1,0 +1,223 @@
+{
+  "nodes": 295,
+  "source_topology": "1755.r1.cch",
+  "source_baseline": "../rocketfual_12_11/small/ospf/level_250-node_295-link_543-area_9-ospf_prefix_150-bgp_prefix_4000.json",
+  "source_baseline_sha256": "77a537aa311fdf455f02b32f8c033a0126a34eaa8d92d0179d6278b77001533e",
+  "topology": "topology.json",
+  "initial": "initial.json",
+  "steps": [
+    {
+      "order": 1,
+      "kind": "ospf_intra_area",
+      "protocol": "ospf",
+      "before": "initial.json",
+      "after": "01_ospf_intra_area.json",
+      "operations": [
+        {
+          "relation": "ospf_link_cost",
+          "source": "R0025",
+          "target": "R0041",
+          "link_id": "R0025<->R0041",
+          "area": "0",
+          "old_cost": 10,
+          "new_cost": 60
+        }
+      ],
+      "scopecut_validation": {
+        "ospf_loopback_routes_changed": 5,
+        "ospf_routes_changed_intra_area": 5,
+        "ospf_routes_changed_inter_area": 0,
+        "bgp_speaker_pec_selections_changed": 0,
+        "target_nlri_exits_changed": 0,
+        "ospf_example": {
+          "source": "R0025",
+          "destination": "R0041",
+          "destination_area": "0",
+          "before": [
+            10,
+            [
+              [
+                "R0041",
+                "GE0/0/2"
+              ]
+            ],
+            0
+          ],
+          "after": [
+            24,
+            [
+              [
+                "R0024",
+                "GE0/0/1"
+              ]
+            ],
+            0
+          ]
+        }
+      }
+    },
+    {
+      "order": 2,
+      "kind": "ospf_inter_area",
+      "protocol": "ospf",
+      "before": "01_ospf_intra_area.json",
+      "after": "02_ospf_inter_area.json",
+      "operations": [
+        {
+          "relation": "ospf_link_cost",
+          "source": "R0000",
+          "target": "R0006",
+          "link_id": "R0000<->R0006",
+          "area": "21",
+          "old_cost": 10,
+          "new_cost": 60
+        }
+      ],
+      "scopecut_validation": {
+        "ospf_loopback_routes_changed": 65,
+        "ospf_routes_changed_intra_area": 1,
+        "ospf_routes_changed_inter_area": 64,
+        "bgp_speaker_pec_selections_changed": 0,
+        "target_nlri_exits_changed": 0,
+        "ospf_example": {
+          "source": "R0001",
+          "destination": "R0006",
+          "destination_area": "21",
+          "before": [
+            20,
+            [
+              [
+                "R0000",
+                "GE0/0/0"
+              ]
+            ],
+            1
+          ],
+          "after": [
+            70,
+            [
+              [
+                "R0000",
+                "GE0/0/0"
+              ]
+            ],
+            1
+          ]
+        }
+      }
+    },
+    {
+      "order": 3,
+      "kind": "bgp_import_policy",
+      "protocol": "bgp",
+      "before": "02_ospf_inter_area.json",
+      "after": "03_bgp_import_policy.json",
+      "operations": [
+        {
+          "relation": "bgp_policy_rule",
+          "policy_id": "RF1212_EXPORT_B",
+          "sequence": 10,
+          "prefix_set_id": "RF1212_POLICY",
+          "field": "med",
+          "old_value": 80,
+          "new_value": 0
+        }
+      ],
+      "scopecut_validation": {
+        "ospf_loopback_routes_changed": 0,
+        "ospf_routes_changed_intra_area": 0,
+        "ospf_routes_changed_inter_area": 0,
+        "bgp_speaker_pec_selections_changed": 1,
+        "target_nlri_exits_changed": 10
+      }
+    },
+    {
+      "order": 4,
+      "kind": "ospf_bgp_exit_switch",
+      "protocol": "ospf",
+      "before": "03_bgp_import_policy.json",
+      "after": "04_ospf_bgp_exit_switch.json",
+      "operations": [
+        {
+          "relation": "ospf_link_cost",
+          "source": "R0000",
+          "target": "R0001",
+          "link_id": "R0000<->R0001",
+          "area": "0",
+          "old_cost": 1,
+          "new_cost": 200
+        }
+      ],
+      "scopecut_validation": {
+        "ospf_loopback_routes_changed": 280,
+        "ospf_routes_changed_intra_area": 264,
+        "ospf_routes_changed_inter_area": 16,
+        "bgp_speaker_pec_selections_changed": 1,
+        "target_nlri_exits_changed": 10,
+        "witness_nlri_exits_changed": 10,
+        "igp_costs_before": {
+          "R0001": 1,
+          "R0002": 2
+        },
+        "igp_costs_after": {
+          "R0001": 25,
+          "R0002": 2
+        },
+        "ospf_example": {
+          "source": "R0000",
+          "destination": "R0001",
+          "destination_area": "0",
+          "before": [
+            1,
+            [
+              [
+                "R0001",
+                "GE0/0/0"
+              ]
+            ],
+            0
+          ],
+          "after": [
+            25,
+            [
+              [
+                "R0002",
+                "GE0/0/1"
+              ],
+              [
+                "R0003",
+                "GE0/0/2"
+              ]
+            ],
+            0
+          ]
+        }
+      }
+    }
+  ],
+  "observer": "R0000",
+  "exit_a": "R0001",
+  "exit_b": "R0002",
+  "policy_prefix_set": "RF1212_POLICY",
+  "metric_prefix_set": "RF1212_METRIC",
+  "bgp_speakers": 60,
+  "dna_ios_render": {
+    "nodes": 295,
+    "bgp_unique_prefixes": 4000,
+    "bgp_origin_announcements": 4020,
+    "bgp_prefixsets": 123,
+    "bgp_directed_sessions": 1152,
+    "ospf_external_prefixes": 150,
+    "acl_bindings": 1,
+    "all_bgp_members_expanded": true,
+    "representatives_used": 0
+  },
+  "sha256": {
+    "initial.json": "1373cdbec531cc4d085f9c600039dd7c1cdb51917c0142cd838ed80458b3e02f",
+    "01_ospf_intra_area.json": "d9626ebc761a5a6ecbd166d708ff83727ef40d9b2a0a295c5842e767cbcc7070",
+    "02_ospf_inter_area.json": "9a9ad80de5785cac3e79d7d341e97a1bc615231ba9c98f6e44fd31b4ba470fd1",
+    "03_bgp_import_policy.json": "a3644b0b0333f5fc5478e77c53ea732a84171e02dff509e1bbf5d07fc9982c77",
+    "04_ospf_bgp_exit_switch.json": "182fd5e5c2da671e6813d25b38a2757a6285aa73c43f69b8b1ec3646297c3705",
+    "topology.json": "46f30834c7b487e2ca5175034cb2e93ff5d56a9ab24bf0d4823fc9951d70d024"
+  }
+}

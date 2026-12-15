@@ -1,0 +1,218 @@
+{
+  "nodes": 12,
+  "source_topology": "4755.r0.cch",
+  "source_baseline": "../rocketfual_12_11/small/ospf/level_10-node_12-link_12-area_2-ospf_prefix_12-bgp_prefix_1000.json",
+  "source_baseline_sha256": "358bae37552f1f4941bacb76fee012db41ae2223b35c7e422647fef7c85c3087",
+  "topology": "topology.json",
+  "initial": "initial.json",
+  "steps": [
+    {
+      "order": 1,
+      "kind": "ospf_intra_area",
+      "protocol": "ospf",
+      "before": "initial.json",
+      "after": "01_ospf_intra_area.json",
+      "operations": [
+        {
+          "relation": "ospf_link_cost",
+          "source": "R0003",
+          "target": "R0009",
+          "link_id": "R0003<->R0009",
+          "area": "0",
+          "old_cost": 10,
+          "new_cost": 60
+        }
+      ],
+      "scopecut_validation": {
+        "ospf_loopback_routes_changed": 7,
+        "ospf_routes_changed_intra_area": 7,
+        "ospf_routes_changed_inter_area": 0,
+        "bgp_speaker_pec_selections_changed": 0,
+        "target_nlri_exits_changed": 0,
+        "ospf_example": {
+          "source": "R0000",
+          "destination": "R0009",
+          "destination_area": "0",
+          "before": [
+            22,
+            [
+              [
+                "R0003",
+                "GE0/0/2"
+              ]
+            ],
+            0
+          ],
+          "after": [
+            72,
+            [
+              [
+                "R0003",
+                "GE0/0/2"
+              ]
+            ],
+            0
+          ]
+        }
+      }
+    },
+    {
+      "order": 2,
+      "kind": "ospf_inter_area",
+      "protocol": "ospf",
+      "before": "01_ospf_intra_area.json",
+      "after": "02_ospf_inter_area.json",
+      "operations": [
+        {
+          "relation": "ospf_link_cost",
+          "source": "R0002",
+          "target": "R0008",
+          "link_id": "R0002<->R0008",
+          "area": "11",
+          "old_cost": 13,
+          "new_cost": 63
+        }
+      ],
+      "scopecut_validation": {
+        "ospf_loopback_routes_changed": 2,
+        "ospf_routes_changed_intra_area": 1,
+        "ospf_routes_changed_inter_area": 1,
+        "bgp_speaker_pec_selections_changed": 0,
+        "target_nlri_exits_changed": 0,
+        "ospf_example": {
+          "source": "R0004",
+          "destination": "R0008",
+          "destination_area": "11",
+          "before": [
+            25,
+            [
+              [
+                "R0002",
+                "GE0/0/1"
+              ]
+            ],
+            1
+          ],
+          "after": [
+            75,
+            [
+              [
+                "R0002",
+                "GE0/0/1"
+              ]
+            ],
+            1
+          ]
+        }
+      }
+    },
+    {
+      "order": 3,
+      "kind": "bgp_import_policy",
+      "protocol": "bgp",
+      "before": "02_ospf_inter_area.json",
+      "after": "03_bgp_import_policy.json",
+      "operations": [
+        {
+          "relation": "bgp_policy_rule",
+          "policy_id": "RF1212_IMPORT_B",
+          "sequence": 10,
+          "prefix_set_id": "RF1212_POLICY",
+          "field": "local_pref",
+          "old_value": 90,
+          "new_value": 250
+        }
+      ],
+      "scopecut_validation": {
+        "ospf_loopback_routes_changed": 0,
+        "ospf_routes_changed_intra_area": 0,
+        "ospf_routes_changed_inter_area": 0,
+        "bgp_speaker_pec_selections_changed": 1,
+        "target_nlri_exits_changed": 10
+      }
+    },
+    {
+      "order": 4,
+      "kind": "ospf_bgp_exit_switch",
+      "protocol": "ospf",
+      "before": "03_bgp_import_policy.json",
+      "after": "04_ospf_bgp_exit_switch.json",
+      "operations": [
+        {
+          "relation": "ospf_link_cost",
+          "source": "R0001",
+          "target": "R0000",
+          "link_id": "R0000<->R0001",
+          "area": "0",
+          "old_cost": 1,
+          "new_cost": 200
+        }
+      ],
+      "scopecut_validation": {
+        "ospf_loopback_routes_changed": 11,
+        "ospf_routes_changed_intra_area": 11,
+        "ospf_routes_changed_inter_area": 0,
+        "bgp_speaker_pec_selections_changed": 1,
+        "target_nlri_exits_changed": 10,
+        "igp_costs_before": {
+          "R0000": 1,
+          "R0005": 2
+        },
+        "igp_costs_after": {
+          "R0000": 28,
+          "R0005": 2
+        },
+        "ospf_example": {
+          "source": "R0001",
+          "destination": "R0000",
+          "destination_area": "0",
+          "before": [
+            1,
+            [
+              [
+                "R0000",
+                "GE0/0/0"
+              ]
+            ],
+            0
+          ],
+          "after": [
+            28,
+            [
+              [
+                "R0005",
+                "GE0/0/1"
+              ]
+            ],
+            0
+          ]
+        }
+      }
+    }
+  ],
+  "observer": "R0001",
+  "exit_a": "R0000",
+  "exit_b": "R0005",
+  "policy_prefix_set": "RF1212_POLICY",
+  "metric_prefix_set": "RF1212_METRIC",
+  "bgp_speakers": 5,
+  "dna_ios_render": {
+    "nodes": 12,
+    "bgp_unique_prefixes": 1000,
+    "bgp_origin_announcements": 1020,
+    "bgp_prefixsets": 32,
+    "bgp_directed_sessions": 12,
+    "ospf_external_prefixes": 12,
+    "acl_bindings": 1,
+    "all_bgp_members_expanded": true,
+    "representatives_used": 0
+  },
+  "sha256": {
+    "initial.json": "eb053f31a0dc1b5ef4a0acf9bf5943b3057fb8b86d479912af86d704f140e3ab",
+    "01_ospf_intra_area.json": "22384cd4e4187a39f71720083fb02e12d621df130f77726b547b47bf871ba99e",
+    "02_ospf_inter_area.json": "585bee966f048e2a64b712a90c1e0946f32a1cd1bd8cffe03384781f79f78990",
+    "03_bgp_import_policy.json": "f488e8dad338cd07eb36241cc79b0b7afe4f97196483275b2efc99fa96e1ce95",
+    "04_ospf_bgp_exit_switch.json": "e4a2f1d5c4aaf2e65438141c3994d359401665cb5082f1f382d0e2198c96c813",
+    "topology.json": "90c1d1986a1bb04156dce1a8d31c6612dfa149cb1dc0e4f6982442efe02eb234"
+  }
+}

@@ -1,0 +1,306 @@
+[
+  {
+    "nodes": 12,
+    "phases": [
+      {
+        "phase": 0,
+        "seconds": 11.5922228,
+        "changed_fib_records": 5316,
+        "relations": {
+          "insert.BgpNetwork": 1020,
+          "insert.EBgpNeighbor": 4,
+          "insert.IBgpNeighbor": 8,
+          "insert.Interface": 53,
+          "insert.Node": 12,
+          "insert.OspfIntfSetting": 32,
+          "insert.OspfRedis": 1,
+          "insert.RouteMapIn": 12,
+          "insert.RouteMapOut": 12,
+          "insert.StaticRoute": 1024
+        },
+        "target_prefixes_installed": 20,
+        "target_prefixes_with_changed_fib": [
+          "16.4.96.0/19",
+          "16.4.128.0/19",
+          "16.4.160.0/19",
+          "16.4.208.0/20",
+          "16.4.224.0/20",
+          "16.4.240.0/20",
+          "16.5.0.0/20",
+          "16.5.16.0/20",
+          "16.5.32.0/20",
+          "16.5.48.0/20",
+          "16.5.64.0/20",
+          "16.5.80.0/20",
+          "16.5.96.0/20",
+          "16.5.112.0/20",
+          "16.5.128.0/20",
+          "16.5.144.0/20",
+          "16.5.160.0/20",
+          "16.5.176.0/20",
+          "16.5.192.0/20",
+          "16.5.208.0/20"
+        ],
+        "target_prefixes_switching_a_to_b": []
+      },
+      {
+        "phase": 1,
+        "seconds": 1.7146364,
+        "changed_fib_records": 60,
+        "relations": {
+          "delete.OspfIntfSetting": 1,
+          "delete.RouteMapIn": 9,
+          "delete.RouteMapOut": 8,
+          "insert.OspfIntfSetting": 1,
+          "insert.RouteMapIn": 9,
+          "insert.RouteMapOut": 8
+        },
+        "target_prefixes_installed": 20,
+        "target_prefixes_with_changed_fib": [],
+        "target_prefixes_switching_a_to_b": []
+      },
+      {
+        "phase": 2,
+        "seconds": 1.297480501,
+        "changed_fib_records": 0,
+        "relations": {
+          "delete.OspfIntfSetting": 1,
+          "delete.RouteMapIn": 9,
+          "delete.RouteMapOut": 8,
+          "insert.OspfIntfSetting": 1,
+          "insert.RouteMapIn": 9,
+          "insert.RouteMapOut": 8
+        },
+        "target_prefixes_installed": 20,
+        "target_prefixes_with_changed_fib": [],
+        "target_prefixes_switching_a_to_b": []
+      },
+      {
+        "phase": 3,
+        "seconds": 1.344848901,
+        "changed_fib_records": 20,
+        "relations": {
+          "delete.RouteMapIn": 9,
+          "delete.RouteMapOut": 8,
+          "insert.RouteMapIn": 9,
+          "insert.RouteMapOut": 8
+        },
+        "target_prefixes_installed": 20,
+        "target_prefixes_with_changed_fib": [
+          "16.4.96.0/19",
+          "16.4.128.0/19",
+          "16.4.160.0/19",
+          "16.4.208.0/20",
+          "16.4.224.0/20",
+          "16.4.240.0/20",
+          "16.5.0.0/20",
+          "16.5.16.0/20",
+          "16.5.32.0/20",
+          "16.5.48.0/20"
+        ],
+        "target_prefixes_switching_a_to_b": [
+          "16.4.96.0/19",
+          "16.4.128.0/19",
+          "16.4.160.0/19",
+          "16.4.208.0/20",
+          "16.4.224.0/20",
+          "16.4.240.0/20",
+          "16.5.0.0/20",
+          "16.5.16.0/20",
+          "16.5.32.0/20",
+          "16.5.48.0/20"
+        ]
+      },
+      {
+        "phase": 4,
+        "seconds": 1.699111001,
+        "changed_fib_records": 2970,
+        "relations": {
+          "delete.OspfIntfSetting": 1,
+          "delete.RouteMapIn": 9,
+          "delete.RouteMapOut": 8,
+          "insert.OspfIntfSetting": 1,
+          "insert.RouteMapIn": 9,
+          "insert.RouteMapOut": 8
+        },
+        "target_prefixes_installed": 20,
+        "target_prefixes_with_changed_fib": [
+          "16.5.64.0/20",
+          "16.5.80.0/20",
+          "16.5.96.0/20",
+          "16.5.112.0/20",
+          "16.5.128.0/20",
+          "16.5.144.0/20",
+          "16.5.160.0/20",
+          "16.5.176.0/20",
+          "16.5.192.0/20",
+          "16.5.208.0/20"
+        ],
+        "target_prefixes_switching_a_to_b": [
+          "16.5.64.0/20",
+          "16.5.80.0/20",
+          "16.5.96.0/20",
+          "16.5.112.0/20",
+          "16.5.128.0/20",
+          "16.5.144.0/20",
+          "16.5.160.0/20",
+          "16.5.176.0/20",
+          "16.5.192.0/20",
+          "16.5.208.0/20"
+        ]
+      }
+    ]
+  },
+  {
+    "nodes": 41,
+    "phases": [
+      {
+        "phase": 0,
+        "seconds": 20.2473689,
+        "changed_fib_records": 15524,
+        "relations": {
+          "insert.BgpNetwork": 1520,
+          "insert.EBgpNeighbor": 4,
+          "insert.IBgpNeighbor": 24,
+          "insert.Interface": 226,
+          "insert.Node": 41,
+          "insert.OspfIntfSetting": 155,
+          "insert.OspfRedis": 2,
+          "insert.RouteMapIn": 28,
+          "insert.RouteMapOut": 28,
+          "insert.StaticRoute": 1524
+        },
+        "target_prefixes_installed": 20,
+        "target_prefixes_with_changed_fib": [
+          "16.5.224.0/19",
+          "16.6.0.0/19",
+          "16.6.32.0/19",
+          "16.6.64.0/19",
+          "16.6.96.0/19",
+          "16.6.128.0/19",
+          "16.6.160.0/19",
+          "16.6.192.0/19",
+          "16.6.224.0/19",
+          "16.7.0.0/19",
+          "16.7.32.0/19",
+          "16.7.64.0/19",
+          "16.7.96.0/19",
+          "16.7.160.0/20",
+          "16.7.176.0/20",
+          "16.7.192.0/20",
+          "16.7.208.0/20",
+          "16.7.224.0/20",
+          "16.7.240.0/20",
+          "16.8.0.0/20"
+        ],
+        "target_prefixes_switching_a_to_b": []
+      },
+      {
+        "phase": 1,
+        "seconds": 4.1653711,
+        "changed_fib_records": 55,
+        "relations": {
+          "delete.OspfIntfSetting": 1,
+          "delete.RouteMapIn": 28,
+          "delete.RouteMapOut": 15,
+          "insert.OspfIntfSetting": 1,
+          "insert.RouteMapIn": 28,
+          "insert.RouteMapOut": 15
+        },
+        "target_prefixes_installed": 20,
+        "target_prefixes_with_changed_fib": [],
+        "target_prefixes_switching_a_to_b": []
+      },
+      {
+        "phase": 2,
+        "seconds": 3.564118101,
+        "changed_fib_records": 0,
+        "relations": {
+          "delete.OspfIntfSetting": 1,
+          "delete.RouteMapIn": 28,
+          "delete.RouteMapOut": 15,
+          "insert.OspfIntfSetting": 1,
+          "insert.RouteMapIn": 28,
+          "insert.RouteMapOut": 15
+        },
+        "target_prefixes_installed": 20,
+        "target_prefixes_with_changed_fib": [],
+        "target_prefixes_switching_a_to_b": []
+      },
+      {
+        "phase": 3,
+        "seconds": 3.811664899,
+        "changed_fib_records": 20,
+        "relations": {
+          "delete.RouteMapIn": 28,
+          "delete.RouteMapOut": 15,
+          "insert.RouteMapIn": 28,
+          "insert.RouteMapOut": 15
+        },
+        "target_prefixes_installed": 20,
+        "target_prefixes_with_changed_fib": [
+          "16.5.224.0/19",
+          "16.6.0.0/19",
+          "16.6.32.0/19",
+          "16.6.64.0/19",
+          "16.6.96.0/19",
+          "16.6.128.0/19",
+          "16.6.160.0/19",
+          "16.6.192.0/19",
+          "16.6.224.0/19",
+          "16.7.0.0/19"
+        ],
+        "target_prefixes_switching_a_to_b": [
+          "16.5.224.0/19",
+          "16.6.0.0/19",
+          "16.6.32.0/19",
+          "16.6.64.0/19",
+          "16.6.96.0/19",
+          "16.6.128.0/19",
+          "16.6.160.0/19",
+          "16.6.192.0/19",
+          "16.6.224.0/19",
+          "16.7.0.0/19"
+        ]
+      },
+      {
+        "phase": 4,
+        "seconds": 4.0356548,
+        "changed_fib_records": 2423,
+        "relations": {
+          "delete.OspfIntfSetting": 1,
+          "delete.RouteMapIn": 28,
+          "delete.RouteMapOut": 15,
+          "insert.OspfIntfSetting": 1,
+          "insert.RouteMapIn": 28,
+          "insert.RouteMapOut": 15
+        },
+        "target_prefixes_installed": 20,
+        "target_prefixes_with_changed_fib": [
+          "16.7.32.0/19",
+          "16.7.64.0/19",
+          "16.7.96.0/19",
+          "16.7.160.0/20",
+          "16.7.176.0/20",
+          "16.7.192.0/20",
+          "16.7.208.0/20",
+          "16.7.224.0/20",
+          "16.7.240.0/20",
+          "16.8.0.0/20"
+        ],
+        "target_prefixes_switching_a_to_b": [
+          "16.7.32.0/19",
+          "16.7.64.0/19",
+          "16.7.96.0/19",
+          "16.7.160.0/20",
+          "16.7.176.0/20",
+          "16.7.192.0/20",
+          "16.7.208.0/20",
+          "16.7.224.0/20",
+          "16.7.240.0/20",
+          "16.8.0.0/20"
+        ]
+      }
+    ]
+  }
+]
